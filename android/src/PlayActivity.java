@@ -9,7 +9,7 @@ import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 
 public final class PlayActivity extends Activity {
-    private WebView game;
+    private WebView game; private Studio studio;
     private void immerse() {
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
@@ -38,12 +38,16 @@ public final class PlayActivity extends Activity {
                 view.setKeepScreenOn("喵扑 · 追逐中".equals(title));
             }
         });
+        studio=new Studio(this,game);
         game.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView v,String url){
+                if("file:///android_asset/index.html".equals(url)) studio.inject();
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return true;
             }
         });
-        setContentView(game);
+        setContentView(studio.root);
         game.loadUrl("file:///android_asset/index.html");
     }
     @Override public void onWindowFocusChanged(boolean focus) {
@@ -57,16 +61,27 @@ public final class PlayActivity extends Activity {
     }
     @Override protected void onPause() {
         game.evaluateJavascript("window.sleepGame && window.sleepGame()",null);
-        game.onPause();
+        studio.pause();game.onPause();
         super.onPause();
     }
     @Override protected void onResume() {
         super.onResume();
-        game.onResume();
+        game.onResume();studio.resume();
         immerse();
     }
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(code,permissions,results);
+        if(code==111)studio.allowed(results.length>0 && results[0]==0);
+    }
+    @Override protected void onActivityResult(int code,int status,android.content.Intent data){
+        super.onActivityResult(code,status,data);
+        if(code==112){
+            if(status==RESULT_OK && data!=null && data.getData()!=null)studio.export(data.getData());
+            else studio.run("done('已取消，原片仍保留',false)");
+        }
+    }
     @Override protected void onDestroy() {
-        game.destroy();
+        studio.destroy();game.destroy();
         super.onDestroy();
     }
 }

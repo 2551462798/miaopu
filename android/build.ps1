@@ -14,10 +14,11 @@ function Assert-BuildStep { if($LASTEXITCODE -ne 0){throw "Build step failed wit
 Assert-BuildStep
 & "$Bt/aapt2.exe" link -I $Jar --manifest AndroidManifest.xml -A "$PSScriptRoot/../docs" -o "$Out/base.apk" "$Out/res.zip"
 Assert-BuildStep
+$sources = @(Get-ChildItem "$PSScriptRoot/src/*.java" | ForEach-Object FullName)
 if ($Ecj) {
-    & "$Jdk/bin/java.exe" -jar $Ecj -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath $Jar -d "$Out/classes" src/PlayActivity.java
+    & "$Jdk/bin/java.exe" -jar $Ecj -nowarn --release 8 -encoding UTF-8 -classpath $Jar -d "$Out/classes" @sources
 } else {
-    & "$Jdk/bin/javac.exe" -source 8 -target 8 -encoding UTF-8 -bootclasspath $Jar -d "$Out/classes" src/PlayActivity.java
+    & "$Jdk/bin/javac.exe" --release 8 -encoding UTF-8 -classpath $Jar -d "$Out/classes" @sources
 }
 Assert-BuildStep
 & "$Jdk/bin/jar.exe" cf "$Out/code.jar" -C "$Out/classes" .

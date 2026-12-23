@@ -2,7 +2,17 @@
 
 给猫咪玩的触屏追逐游戏。把平板放稳，挑一个会跑、会躲、偶尔停下来的目标，点「开始追逐」。猫咪拍到它时，会听到一声回应。
 
-[**在线试玩**](https://2551462798.github.io/miaopu/)　·　[**安卓安装包**](https://github.com/2551462798/miaopu/releases/download/v1.10/Miaopu-1.10.apk)　·　[**离线网页版**](https://github.com/2551462798/miaopu/releases/download/v1.10/Miaopu-1.10.html)　·　[1.10 发布说明与校验值](https://github.com/2551462798/miaopu/releases/tag/v1.10)
+[**下载安卓 1.11**](https://github.com/2551462798/miaopu/releases/download/v1.11/Miaopu-1.11.apk)　·　[**在线试玩**](https://2551462798.github.io/miaopu/)　·　[**离线网页 1.10**](https://github.com/2551462798/miaopu/releases/download/v1.10/Miaopu-1.10.html)　·　[1.11 发布说明与校验值](https://github.com/2551462798/miaopu/releases/tag/v1.11)
+
+## 安卓 1.11 · 猫咪摄影师
+
+选好玩具，点「拍摄 → 打开前摄预览」。调好支架角度后点「开始录制并追逐」。长按右上角暂停键约 1 秒结束，**同一段录像可以反复导出为上下分屏、画中画和纯猫咪三种 MP4**。
+
+每段最长 5 分钟，只在应用内保留最近一次成功录制的原片。开始下一次拍摄前，请先导出想保留的版本。录制可保留游戏音效，不使用麦克风。普通游戏无需相机权限。
+
+[拍摄和导出指南](guide/camera.md) · [录像存储与隐私](guide/credits.md#安卓录像)
+
+拍摄功能仅在安卓版提供，在线试玩和离线网页继续使用 1.10。已在 Android 13 模拟器中验证录制和导出，实体平板上的画面方向、性能和兼容性仍待实测。
 
 ![喵扑 1.10 的平板选玩具界面](guide/home.png)
 
